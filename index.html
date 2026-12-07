@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfYou — Prepare your presence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="brand"><div class="logo">C</div>ConfYou</div>
+
+  <section id="s-intro" class="screen on">
+    <div class="hero">
+      <div class="eyebrow">YOUR PERSONAL AI COMMUNICATION COACH</div>
+      <h1>Prepare your look.<br><em>Prepare your presence.</em></h1>
+      <p class="mute hero-copy">Latih cara kamu tampil, berbicara, dan merespons sebelum menghadapi momen penting. Coba pengalaman ConfYou langsung di booth.</p>
+      <div class="hero-actions">
+        <button class="btn" id="start">Coba AI First Impression Check ↗</button>
+        <button class="btn ghost" id="explore">Jelajahi fitur ConfYou</button>
+      </div>
+      <div class="card privacy-card"><b>Sebelum mulai analisis kamera</b>
+        <p class="mute" style="margin:6px 0 0">Kamera dan mikrofon dipakai di perangkat ini. Video tidak direkam atau diunggah oleh prototype. Transkripsi suara menggunakan fitur pengenalan suara browser Chrome.</p></div>
+    </div>
+    <div class="home-feature-grid">
+      <button class="home-feature" id="go-sim"><span>01</span><b>Scenario Simulator</b><small>Latihan interview, presentasi, networking, dan percakapan sulit.</small><i>Mulai simulasi →</i></button>
+      <button class="home-feature" id="go-camera"><span>02</span><b>First Impression Check</b><small>Analisis ekspresi, eye contact, postur, dan cara bicara melalui kamera.</small><i>Coba pemeriksaan →</i></button>
+      <button class="home-feature" id="go-coach"><span>03</span><b>Coach Chat</b><small>Temukan cara menyampaikan pesan dengan lebih jelas dan percaya diri.</small><i>Chat dengan coach →</i></button>
+    </div>
+    <div class="home-foot"><span>ConfYou · Interactive booth prototype</span><span>Prepare with confidence.</span></div>
+  </section>
+
+  <section id="s-load" class="screen">
+    <div class="card" style="text-align:center"><h2>Menyiapkan AI…</h2>
+      <p class="mute" id="loadmsg">Memuat model wajah dan postur. Butuh sekitar 10 detik.</p>
+      <div class="scan" id="scan"><i></i></div>
+      <button class="btn" id="retry" hidden>Coba lagi</button></div>
+  </section>
+
+  <section id="s-session" class="screen">
+    <div class="q" id="q"></div>
+    <div class="camwrap"><video id="cam" playsinline muted></video><canvas id="ov"></canvas><div class="timer" id="timer"></div></div>
+    <div class="chips"><span class="chip" id="m-eye">Eye contact</span><span class="chip" id="m-post">Postur</span><span class="chip" id="m-tense">Ekspresi</span></div>
+    <div class="mic"><span class="mute">Suara</span><div class="bar"><i id="mic"></i></div></div>
+    <div class="live" id="live">Tekan “Mulai menjawab”, lalu bicara. Teks akan muncul di sini.</div>
+    <div class="btns"><button class="btn" id="rec">Mulai menjawab</button><button class="btn" id="fin" hidden>Selesai</button><button class="btn ghost" id="newq">Ganti pertanyaan</button></div>
+  </section>
+
+  <section id="s-report" class="screen"><div id="rep"></div></section>
+
+
+  <section id="s-dashboard" class="screen">
+    <button class="text-back" id="back-home">← Kembali ke beranda</button>
+    <div class="eyebrow">EXPLORE CONFYOU</div><h1>What would you like to prepare for?</h1>
+    <p class="mute">Pilih pengalaman yang ingin kamu coba.</p>
+    <div class="home-feature-grid dashboard-grid">
+      <button class="home-feature" id="dash-sim"><span>01</span><b>Scenario Simulator</b><small>Berlatih menghadapi situasi komunikasi penting.</small><i>Mulai simulasi →</i></button>
+      <button class="home-feature" id="dash-camera"><span>02</span><b>First Impression Check</b><small>Periksa eye contact, postur, ekspresi, dan suara.</small><i>Mulai analisis →</i></button>
+      <button class="home-feature" id="dash-coach"><span>03</span><b>Coach Chat</b><small>Konsultasi cara menyampaikan pesan.</small><i>Mulai chat →</i></button>
+      <button class="home-feature" id="dash-report"><span>04</span><b>Communication Report</b><small>Lihat contoh hasil evaluasi dan action plan.</small><i>Lihat contoh →</i></button>
+      <button class="home-feature" id="dash-schedule"><span>05</span><b>Schedule Prep Kit</b><small>Siapkan event mendatang dengan checklist, timeline, dan pengingat.</small><i>Siapkan event →</i></button>
+    </div>
+  </section>
+
+  <section id="s-sim" class="screen">
+    <button class="text-back" id="sim-back">← Kembali ke fitur</button>
+    <div class="eyebrow">01 / SCENARIO SIMULATOR</div><h1>Practice before it happens.</h1>
+    <p class="mute">Pilih situasi dan berlatih menjawab pertanyaan dari lawan bicara virtual.</p>
+    <div id="sim-setup" class="card">
+      <b>Pilih skenario latihan</b>
+      <div class="scenario-grid">
+        <button class="scenario selected" data-scenario="interview"><b>💼 Job Interview</b><small>Berhadapan dengan HR.</small></button>
+        <button class="scenario" data-scenario="presentation"><b>🎤 Presentation</b><small>Menjelaskan ide dan menjawab pertanyaan.</small></button>
+        <button class="scenario" data-scenario="networking"><b>🤝 Networking</b><small>Memulai percakapan baru.</small></button>
+        <button class="scenario" data-scenario="conflict"><b>💬 Difficult Conversation</b><small>Menyampaikan pendapat dengan asertif.</small></button>
+      </div>
+      <label class="field-label">Persona lawan bicara</label><select id="sim-persona"><option>Ramah dan suportif</option><option selected>Profesional dan netral</option><option>Menantang dan kritis</option></select>
+      <label class="field-label">Tingkat kesulitan</label><select id="sim-level"><option>Pemula</option><option selected>Menengah</option><option>Lanjutan</option></select>
+      <button class="btn" id="sim-start">Mulai latihan →</button>
+    </div>
+    <div id="sim-play" class="card" hidden>
+      <div class="sim-head"><b id="sim-title">AI Interviewer</b><span class="chip" id="sim-round">ROUND 1 / 3</span></div>
+      <div class="progress"><i id="sim-progress"></i></div>
+      <div id="sim-messages" class="sim-messages"></div>
+      <div id="sim-answers" class="sim-answers"></div>
+    </div>
+    <div id="sim-result" class="card" hidden></div>
+    <p class="mute prototype-note">Simulasi percakapan menggunakan alur respons yang telah disiapkan untuk demonstrasi, bukan koneksi AI live.</p>
+  </section>
+
+
+  <section id="s-schedule" class="screen">
+    <button class="text-back" id="schedule-back">← Kembali ke fitur</button>
+    <div class="eyebrow">05 / SCHEDULE PREP KIT</div><h1>Make your next moment feel familiar.</h1>
+    <p class="mute">Masukkan acara yang akan datang. ConfYou akan menyusun persiapan outfit berdasarkan prakiraan cuaca, timeline latihan, dan quick reset sebelum acara.</p>
+    <form id="schedule-form" class="card schedule-form">
+      <b>Detail acara</b>
+      <label class="field-label" for="event-name">Nama acara</label><input id="event-name" required placeholder="Contoh: Job interview di perusahaan X">
+      <label class="field-label" for="event-type">Jenis acara</label><select id="event-type"><option value="interview">Job interview</option><option value="presentation">Presentasi</option><option value="networking">Networking / acara profesional</option><option value="meeting">Meeting penting</option><option value="other">Acara lainnya</option></select>
+      <div class="schedule-fields"><div><label class="field-label" for="event-date">Tanggal</label><input id="event-date" type="date" required></div><div><label class="field-label" for="event-time">Waktu mulai</label><input id="event-time" type="time" required></div></div>
+      <label class="field-label" for="event-city">Kota lokasi acara</label><input id="event-city" required placeholder="Contoh: Depok atau Jakarta">
+      <button class="btn" type="submit">Buat paket persiapan →</button>
+      <p class="prototype-note mute">Prakiraan cuaca diambil dari layanan Open-Meteo. Masukkan kota agar rekomendasi outfit lebih relevan.</p>
+    </form>
+    <div id="schedule-result" hidden></div>
+    <div id="quick-reset" class="card quick-reset" hidden>
+      <div class="eyebrow">30-MINUTE QUICK RESET</div><h2>Take a moment. You are ready.</h2>
+      <p class="mute">Lakukan reset singkat ini 30 menit sebelum acara dimulai.</p>
+      <div class="reset-step"><span>01</span><div><b>Napas</b><p>Tarik napas 4 hitungan, tahan 2, lalu embuskan 6 hitungan. Ulangi 3 kali.</p></div></div>
+      <div class="reset-step"><span>02</span><div><b>Postur</b><p>Rilekskan bahu, tegakkan punggung, dan posisikan kaki dengan stabil.</p></div></div>
+      <div class="reset-step"><span>03</span><div><b>Ekspresi</b><p>Lepaskan ketegangan rahang, tatap ke depan, dan gunakan senyum natural.</p></div></div>
+      <button class="btn ghost" id="reset-done">Saya siap ✨</button>
+    </div>
+  </section>
+
+  <section id="s-coach" class="screen">
+    <button class="text-back" id="coach-back">← Kembali ke fitur</button>
+    <div class="eyebrow">02 / COACH CHAT</div><h1>Find the right words.</h1>
+    <p class="mute">Ceritakan situasi yang sedang kamu hadapi. ConfYou akan membantu menyusun pesan yang lebih jelas.</p>
+    <div class="card coach-box">
+      <div class="coach-title"><div class="logo">C</div><div><b>ConfYou Coach</b><small>Communication practice partner</small></div></div>
+      <div id="coach-messages" class="sim-messages"><div class="message ai">Hai! Aku bisa bantu kamu mempersiapkan percakapan. Apa yang ingin kamu sampaikan?</div></div>
+      <div class="prompt-list">
+        <button class="prompt" data-prompt="Bantu aku memperkenalkan diri secara profesional.">Perkenalan diri</button>
+        <button class="prompt" data-prompt="Bantu aku menolak permintaan teman dengan sopan.">Menolak dengan sopan</button>
+        <button class="prompt" data-prompt="Bantu aku meminta feedback kepada atasan.">Meminta feedback</button>
+      </div>
+      <div class="coach-compose"><input id="coach-input" placeholder="Tulis situasimu di sini..."><button class="btn" id="coach-send">Kirim</button></div>
+    </div>
+    <p class="mute prototype-note">Jawaban Coach Chat pada prototype ini menggunakan contoh respons yang telah disiapkan, bukan layanan AI live.</p>
+  </section>
+
+  <section id="s-sample" class="screen">
+    <button class="text-back" id="sample-back">← Kembali ke fitur</button>
+    <div class="eyebrow">COMMUNICATION REPORT</div><h1>Your next step starts here.</h1>
+    <p class="mute">Contoh laporan yang merangkum kesiapan komunikasi dan rekomendasi personal.</p>
+    <div class="card sample-report">
+      <div class="sample-score">82<small>READINESS SCORE</small></div>
+      <h2>Kamu sudah berada di jalur yang tepat.</h2>
+      <p class="mute">Persiapan yang baik dimulai dari mengenali kekuatan dan hal yang masih bisa ditingkatkan.</p>
+      <div class="row"><span>Clarity</span><div class="bar"><i style="width:88%"></i></div><b>88%</b></div>
+      <div class="row"><span>Confidence</span><div class="bar"><i style="width:76%"></i></div><b>76%</b></div>
+      <div class="row"><span>Preparation</span><div class="bar"><i style="width:82%"></i></div><b>82%</b></div>
+      <div class="cta"><b>Personalized action plan</b><p class="mute" style="margin:6px 0 0">Latih pembukaan percakapan, gunakan contoh yang spesifik, dan beri jeda sebelum menjawab.</p></div>
+      <p class="mute prototype-note">Skor ini hanya ilustrasi tampilan laporan, bukan hasil analisis pengguna.</p>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

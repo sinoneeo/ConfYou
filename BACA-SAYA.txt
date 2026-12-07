@@ -1,0 +1,19 @@
+CARA MENJALANKAN CONFYOU BOOTH PROTOTYPE
+
+1. Ekstrak file ZIP.
+2. Pastikan laptop terhubung ke internet dan gunakan Google Chrome.
+3. Buka terminal di folder hasil ekstraksi, lalu jalankan:
+   python -m http.server 8000
+4. Buka http://localhost:8000 di Chrome.
+5. Dari halaman awal:
+   - Scenario Simulator: latihan percakapan interaktif berbasis pilihan jawaban.
+   - First Impression Check: analisis kamera, postur, ekspresi, eye contact, dan suara.
+   - Coach Chat: konsultasi dengan contoh respons yang telah disiapkan.
+   - Communication Report: contoh tampilan laporan.
+
+CATATAN FITUR
+- First Impression Check menggunakan MediaPipe di browser untuk mendeteksi landmark wajah dan postur. Koneksi internet dibutuhkan untuk memuat library dan model.
+- Speech Recognition menggunakan Web Speech API di Chrome. Dukungan dan pemrosesan pengenalan suara bergantung pada browser.
+- Scenario Simulator dan Coach Chat merupakan simulasi frontend dengan respons yang sudah diprogram, bukan AI live.
+- Communication Report pada menu Explore adalah contoh statis. Hasil analisis kamera yang sebenarnya muncul setelah sesi First Impression Check.
+- Prototype ini tidak memiliki backend, akun, atau database.
